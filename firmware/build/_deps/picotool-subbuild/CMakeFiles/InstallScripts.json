@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/devicey/Proyectos/picoprogramernor/firmware/build/_deps/picotool-subbuild/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

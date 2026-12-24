@@ -1,0 +1,14 @@
+# Target labels
+ picotoolBuild
+# Source files and their labels
+/home/devicey/Proyectos/picoprogramernor/firmware/build/CMakeFiles/picotoolBuild
+/home/devicey/Proyectos/picoprogramernor/firmware/build/CMakeFiles/picotoolBuild.rule
+/home/devicey/Proyectos/picoprogramernor/firmware/build/CMakeFiles/picotoolBuild-complete.rule
+/home/devicey/Proyectos/picoprogramernor/firmware/build/picotool/src/picotoolBuild-stamp/picotoolBuild-build.rule
+/home/devicey/Proyectos/picoprogramernor/firmware/build/picotool/src/picotoolBuild-stamp/picotoolBuild-configure.rule
+/home/devicey/Proyectos/picoprogramernor/firmware/build/picotool/src/picotoolBuild-stamp/picotoolBuild-download.rule
+/home/devicey/Proyectos/picoprogramernor/firmware/build/picotool/src/picotoolBuild-stamp/picotoolBuild-install.rule
+/home/devicey/Proyectos/picoprogramernor/firmware/build/picotool/src/picotoolBuild-stamp/picotoolBuild-mkdir.rule
+/home/devicey/Proyectos/picoprogramernor/firmware/build/picotool/src/picotoolBuild-stamp/picotoolBuild-patch.rule
+/home/devicey/Proyectos/picoprogramernor/firmware/build/picotool/src/picotoolBuild-stamp/picotoolBuild-test.rule
+/home/devicey/Proyectos/picoprogramernor/firmware/build/picotool/src/picotoolBuild-stamp/picotoolBuild-update.rule

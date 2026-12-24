@@ -1,0 +1,726 @@
+PyPS3checker v0.11.x. Check log.
+
+Checked file : /home/devicey/Proyectos/picoprogramernor/dumps/nor_20261215_201005.bin
+
+
+******* Getting flash type *******
+  Flash type : NOR
+  Reversed : YES
+
+
+******* Getting SKU identification datas *******
+  idps = 0x34
+  metldr0 = 0xF9B0
+  metldr1 = 0x0F97
+  metldrkey = 0xF3753DD3C934D609D3671E14
+  bootldr0 = 0x301B
+  bootldr1 = 0x301B
+  bootldrsize = 0x301F0
+
+  Matching SKU : WARNING!
+   No matching SKU found!
+
+
+******* Getting SDK versions *******
+  ROS0 : (unknown)
+  ROS1 : 485.000
+WARNING! : unable to get all versions.
+
+
+******* Checking first_region_header *******
+001.01   First Region Header 0x00 Filled Area 0 : OK
+001.02   First Region Header Magic : OK
+001.03   First Region Header 0x00 Filled Area 1 : OK
+
+
+******* Checking flash_format *******
+002.01   Flash Format String : OK
+002.02   Flash Format Version : OK
+002.03   Flash Format 0xFF Filled Area : OK
+
+
+******* Checking flash_region_table *******
+003.01   Flash Region Table Header : OK
+003.02   asecure_loader Offset - Length : OK
+003.03   asecure_loader Name : OK
+003.04   eEID Offset - Length : OK
+003.05   eEID Name : OK
+003.06   cISD Offset - Length : OK
+003.07   cISD Name : OK
+003.08   cCSD Offset - Length : OK
+003.09   cCSD Name : OK
+003.10   trvk_prg0 Offset - Length : OK
+003.11   trvk_prg0 Name : OK
+003.12   trvk_prg1 Offset - Length : OK
+003.13   trvk_prg1 Name : OK
+003.14   trvk_pkg0 Offset - Length : OK
+003.15   trvk_pkg0 Name : OK
+003.16   trvk_pkg1 Offset - Length : OK
+003.17   trvk_pkg1 Name : OK
+003.18   ros0 Offset - Length : OK
+003.19   ros0 Name : OK
+003.20   ros1 Offset - Length : OK
+003.21   ros1 Name : OK
+003.22   cvtrm Offset - Length : OK
+003.23   cvtrm Name : OK
+003.24   Flash Region Table 0x00 Filled Area : OK
+
+
+******* Checking asure_loader_region *******
+004.01   asecure_loader Header : OK
+004.02   metldr Offset : OK
+004.03   metldr Length : OK
+004.04   metldr Name : OK
+004.05   metldr RevKey : OK
+004.06   metldr Binary Size : OK
+004.07   metldr Statistics : OK
+004.08   asecure_loader 0x00 Filled Area : WARNING!
+  All bytes from offset 0x101F0 to offset 0x2F000 should be 0x00.
+  Byte at offset 0x20014 has value : 0x0F
+  Subsequent bytes in the range may be wrong as well.
+
+
+
+******* Checking eEID_region *******
+005.01   eEID Header : DANGER!
+  At offset : 0x2F000
+  Actual data (reversed from original) :   > AC F8 96 2A 5E 41 47 76 C8 E0 70 6A B2 52 DB 58
+  Expected data :   > 00 00 00 06 00 00 1D D0 00 00 00 00 00 00 00 00
+
+005.02   EID0 Offset - Length : DANGER!
+  At offset : 0x2F010
+  Actual data (reversed from original) :   > 05 CA 64 32 F0 B6 83 2A C6 6C D0 1A 57 0E 01 02
+  Expected data :   > 00 00 00 70 00 00 08 60 00 00 00 00 00 00 00 00
+
+005.03   EID1 Offset - Length : DANGER!
+  At offset : 0x2F020
+  Actual data (reversed from original) :   > 91 C2 4B AD 9C 58 23 F5 B9 C8 81 D4 73 AB 91 4A
+  Expected data :   > 00 00 08 D0 00 00 02 A0 00 00 00 00 00 00 00 01
+
+005.04   EID2 Offset - Length : DANGER!
+  At offset : 0x2F030
+  Actual data (reversed from original) :   > 21 B8 AD E2 28 36 81 62 13 2F 92 72 E1 8D 69 07
+  Expected data :   > 00 00 0B 70 00 00 07 30 00 00 00 00 00 00 00 02
+
+005.05   EID3 Offset - Length : DANGER!
+  At offset : 0x2F040
+  Actual data (reversed from original) :   > D4 32 B2 42 C5 F9 39 C6 C7 93 EE E0 5A 5C EF 86
+  Expected data :   > 00 00 12 A0 00 00 01 00 00 00 00 00 00 00 00 03
+
+005.06   EID4 Offset - Length : DANGER!
+  At offset : 0x2F050
+  Actual data (reversed from original) :   > 0A 5F 07 A0 E2 DF 94 89 27 6B 49 9D A7 5A 3A A6
+  Expected data :   > 00 00 13 A0 00 00 00 30 00 00 00 00 00 00 00 04
+
+005.07   EID5 Offset - Length : DANGER!
+  At offset : 0x2F060
+  Actual data (reversed from original) :   > 39 7D 3D 7C 06 0B 8D BE F7 BD FD 82 24 45 CB B3
+  Expected data :   > 00 00 13 D0 00 00 0A 00 00 00 00 00 00 00 00 05
+
+005.08   EID0 IDPS0 : DANGER!
+  At offset : 0x2F070
+  Actual data (reversed from original) :   > 00 1C BD 22 60 B0
+  Expected data (one of the list):   > 00 00 00 01 00 82
+   > 00 00 00 01 00 83
+   > 00 00 00 01 00 84
+   > 00 00 00 01 00 85
+   > 00 00 00 01 00 86
+   > 00 00 00 01 00 87
+   > 00 00 00 01 00 88
+   > 00 00 00 01 00 89
+   > 00 00 00 01 00 8A
+   > 00 00 00 01 00 8B
+   > 00 00 00 01 00 8C
+   > 00 00 00 01 00 8E
+   > 00 00 00 01 00 8F
+005.09   EID0 IDPS1 : DANGER!
+  At offset : 0x2F076
+  Actual data (reversed from original) :   > 79 34
+  Expected data (one of the list):   > 00 01
+   > 00 02
+   > 00 03
+   > 00 04
+   > 00 05
+   > 00 06
+   > 00 07
+   > 00 08
+   > 00 09
+   > 00 0A
+   > 00 0B
+   > 00 0C
+   > 00 0D
+   > 00 0E
+   > 00 0F
+   > 00 10
+   > 00 11
+   > 00 12
+   > 00 13
+   > 00 14
+005.10   EID0 Static : DANGER!
+  At offset : 0x2F080
+  Actual data (reversed from original) :   > 50 2C 26 80
+  Expected data :   > 00 12 00 0B
+
+005.11   EID2 BlockSize/Padding : DANGER!
+  At offset : 0x2FB70
+  Actual data (reversed from original) :   > 53 5A 3B FE 1D C3 BE 78 DB 2F ED 30 79 B7 C4 02
+     09 13 39 EF 26 CA 74 2F F0 FE FF 5C 90 F3 52 AC
+  Expected data :   > 00 80 06 90 00 00 00 00 00 00 00 00 00 00 00 00
+     00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+
+005.12   EID3 Static0 : DANGER!
+  At offset : 0x302A0
+  Actual data (reversed from original) :   > 00 00 00 00
+  Expected data :   > 00 00 00 01
+
+005.13   EID3 Static1 : OK
+005.14   EID3 Static2 : DANGER!
+  At offset : 0x302B0
+  Actual data (reversed from original) :   > 00 00 00 00
+  Expected data :   > 00 01 00 D0
+
+005.15   EID5 IDPS0 : DANGER!
+  At offset : 0x303D0
+  Actual data (reversed from original) :   > 00 00 00 00 00 00
+  Expected data (one of the list):   > 00 00 00 01 00 82
+   > 00 00 00 01 00 83
+   > 00 00 00 01 00 84
+   > 00 00 00 01 00 85
+   > 00 00 00 01 00 86
+   > 00 00 00 01 00 87
+   > 00 00 00 01 00 88
+   > 00 00 00 01 00 89
+   > 00 00 00 01 00 8A
+   > 00 00 00 01 00 8B
+   > 00 00 00 01 00 8C
+   > 00 00 00 01 00 8E
+   > 00 00 00 01 00 8F
+005.16   EID5 IDPS1 : DANGER!
+  At offset : 0x303D6
+  Actual data (reversed from original) :   > 00 00
+  Expected data (one of the list):   > 00 01
+   > 00 02
+   > 00 03
+   > 00 04
+   > 00 05
+   > 00 06
+   > 00 07
+   > 00 08
+   > 00 09
+   > 00 0A
+   > 00 0B
+   > 00 0C
+   > 00 0D
+   > 00 0E
+   > 00 0F
+   > 00 10
+   > 00 11
+   > 00 12
+   > 00 13
+   > 00 14
+005.17   EID5 Static : DANGER!
+  At offset : 0x303E0
+  Actual data (reversed from original) :   > 00 00 00 00
+  Expected data :   > 00 12 07 30
+
+005.18   eEID Region 0xFF Filled Area : WARNING!
+  All bytes from offset 0x30DD0 to offset 0x3F000 should be 0xFF.
+  Byte at offset 0x30DD0 has value : 0x00
+  Subsequent bytes in the range may be wrong as well.
+
+005.19   eEID Statistics0 : OK
+005.20   eEID Statistics1 : DANGER!
+  Any bytes
+from offset 0x2FB90 to offset 0x30DD0 should be less than 1.2%.
+    0x00 is 65.13%
+
+
+******* Checking cISD_region *******
+006.01   cISD Header : DANGER!
+  At offset : 0x3F000
+  Actual data (reversed from original) :   > 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  Expected data :   > 00 00 00 03 00 00 02 70 00 00 00 00 00 00 00 00
+
+006.02   cISD0 Offset - Length : DANGER!
+  At offset : 0x3F010
+  Actual data (reversed from original) :   > 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  Expected data :   > 00 00 00 40 00 00 00 20 00 00 00 00 00 00 00 00
+
+006.03   cISD1 Offset - Length : DANGER!
+  At offset : 0x3F020
+  Actual data (reversed from original) :   > 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  Expected data :   > 00 00 00 60 00 00 02 00 00 00 00 00 00 00 00 01
+
+006.04   cISD2 Offset - Length : DANGER!
+  At offset : 0x3F030
+  Actual data (reversed from original) :   > 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  Expected data :   > 00 00 02 60 00 00 00 10 00 00 00 00 00 00 00 02
+
+006.05   cISD0 0xFF Filled Area : WARNING!
+  All bytes from offset 0x3F046 to offset 0x3F060 should be 0xFF.
+  Byte at offset 0x3F046 has value : 0x00
+  Subsequent bytes in the range may be wrong as well.
+
+006.06   cISD1 IDLog Header : DANGER!
+  At offset : 0x3F060
+  Actual data (reversed from original) :   > 00 00 00 00
+  Expected data :   > 7F 49 44 4C
+
+006.07   cISD1 Semistatic 1 : DANGER!
+  At offset : 0x3F064
+  Actual data (reversed from original) :   > 00 00 00 00 00 00
+  Expected data (one of the list):   > 00 02 00 60 01 00
+   > 00 03 00 68 01 00
+006.08   cISD1 Semistatic 2 : DANGER!
+  At offset : 0x3F0A4
+  Actual data (reversed from original) :   > 00 00 00 00 00 00
+  Expected data (one of the list):   > 00 45 00 45 00 67
+   > 00 47 00 47 00 71
+   > 00 52 00 52 00 71
+   > 00 54 00 54 00 80
+   > 00 56 00 56 00 86
+   > 00 62 00 62 00 90
+   > 00 62 00 62 00 92
+   > 00 66 00 66 00 96
+   > 00 73 00 73 00 96
+   > 00 79 00 79 01 06
+   > 00 85 00 85 01 06
+   > 00 85 00 85 01 14
+   > 00 87 00 87 01 06
+   > 00 87 00 87 01 14
+   > 00 91 00 91 01 14
+   > 00 99 00 99 01 18
+   > 00 99 00 99 01 26
+   > 01 01 01 01 01 24
+   > 01 01 01 01 01 28
+   > 01 07 01 07 01 28
+   > 01 07 01 07 01 34
+   > 01 11 01 11 01 38
+   > 01 11 01 11 01 40
+   > 01 13 01 13 01 42
+   > 01 21 01 21 01 50
+   > 01 23 01 23 01 52
+   > 01 29 01 29 01 58
+   > 01 31 01 31 01 60
+   > 01 33 01 33 01 62
+   > 01 45 01 45 01 70
+   > 01 61 01 61 01 74
+   > 01 65 01 65 01 80
+   > 01 69 01 69 01 84
+   > 01 75 01 75 01 88
+   > 01 79 01 79 01 94
+   > 01 93 01 93 02 08
+   > 01 93 01 93 02 10
+   > 01 95 01 95 02 14
+   > 01 97 01 97 02 18
+   > 02 05 02 05 02 28
+   > 02 09 02 09 02 32
+   > 02 15 02 15 02 40
+006.09   cISD1 0xFF Filled Area 0 : WARNING!
+  All bytes from offset 0x3F0AC to offset 0x3F0B0 should be 0xFF.
+  Byte at offset 0x3F0AC has value : 0x00
+  Subsequent bytes in the range may be wrong as well.
+
+006.10   cISD1 Static : DANGER!
+  At offset : 0x3F0AA
+  Actual data (reversed from original) :   > 00 00
+  Expected data :   > 00 01
+
+006.11   cISD1 Semistatic 3 : DANGER!
+  At offset : 0x3F0B0
+  Actual data (reversed from original) :   > 00 00 00 00 00 00 00 00
+  Expected data (one of the list):   > 00 02 00 11 00 02 00 12
+   > 00 02 00 12 00 02 00 12
+   > 00 02 00 11 00 04 00 12
+   > 00 02 00 12 00 04 00 12
+006.12   cISD1 0xFF Filled Area 1 : WARNING!
+  All bytes from offset 0x3F0C8 to offset 0x3F260 should be 0xFF.
+  Byte at offset 0x3F0C8 has value : 0x00
+  Subsequent bytes in the range may be wrong as well.
+
+006.13   cISD1 Statistics : OK
+006.14   cISD2 : OK
+006.15   cISD 0xFF Filled Area : WARNING!
+  All bytes from offset 0x3F270 to offset 0x3F800 should be 0xFF.
+  Byte at offset 0x3F270 has value : 0x00
+  Subsequent bytes in the range may be wrong as well.
+
+
+
+******* Checking cCSD_region *******
+007.01   cCSD Header : DANGER!
+  At offset : 0x3F800
+  Actual data (reversed from original) :   > 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  Expected data :   > 00 00 00 01 00 00 08 00 00 00 00 00 00 00 00 00
+
+007.02   cCSD Entry Table : DANGER!
+  At offset : 0x3F810
+  Actual data (reversed from original) :   > 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  Expected data :   > 00 00 00 20 00 00 00 30 00 00 00 00 00 00 00 00
+
+007.03   cCSD 0xFF Filled Area : WARNING!
+  All bytes from offset 0x3F820 to offset 0x40000 should be 0xFF.
+  Byte at offset 0x3F820 has value : 0x00
+  Subsequent bytes in the range may be wrong as well.
+
+
+
+******* Checking Revokation_region *******
+008.01   trvk_prg0 SCE : OK
+008.02   trvk_prg0 Hash : OK
+  Size = 0x2E0
+  MD5 = B4B38147DAE1929E375E3BE6FCACEE58
+  Version = 4.31 (from factory)
+
+008.02   trvk_prg0 0xFF filled area : OK
+008.03   trvk_prg1 SCE : OK
+008.04   trvk_prg1 Hash : OK
+  Size = 0x2E0
+  MD5 = B4B38147DAE1929E375E3BE6FCACEE58
+  Version = 4.31 (from factory)
+
+008.04   trvk_prg1 0xFF filled area : OK
+008.05   trvk_pkg0 SCE : OK
+008.06   trvk_pkg0 0xFF filled area : OK
+008.07   trvk_pkg1 SCE : OK
+008.08   trvk_pkg1 0xFF filled area : OK
+
+
+******* Checking CoreOS_region *******
+009.01   ROS0 Header : OK
+009.02   ROS0 Hash : WARNING!
+  Size = 0x6FFFE0
+  MD5 = 906A811AC6B41275B7B9D98768ABA4BB
+  Version = (unknown)
+
+009.03   ROS0 unused 0xFF Filled Area : WARNING!
+  All bytes from offset 0x7BFFF0 to offset 0x7C0000 should be 0xFF.
+  Byte at offset 0x7BFFF0 has value : 0x00
+  Subsequent bytes in the range may be wrong as well.
+
+009.04   ROS1 Header : OK
+009.05   ROS1 Hash : WARNING!
+  Size = 0x6FFFE0
+  MD5 = 5FA571EA2FCC2CB6A21E8624864E1D0B
+  Version = (unknown)
+
+009.06   ROS1 unused 0xFF Filled Area : WARNING!
+  All bytes from offset 0xEBFFF0 to offset 0xEC0000 should be 0xFF.
+  Byte at offset 0xEBFFF0 has value : 0x0B
+  Subsequent bytes in the range may be wrong as well.
+
+
+
+******* Checking cvtrm_region *******
+010.01   Pre cvtrm 0xFF Filled Area : WARNING!
+  All bytes from offset 0xEBFFF0 to offset 0xEC0000 should be 0xFF.
+  Byte at offset 0xEBFFF0 has value : 0x0B
+  Subsequent bytes in the range may be wrong as well.
+
+010.02   cvtrm0 Header : DANGER!
+  At offset : 0xEC0000
+  Actual data (reversed from original) :   > 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  Expected data (one of the list):   > 53 43 45 49 FF FD FF FF FF FF FF FF FF FF FF FF
+   > 53 43 45 49 FF FF FF FF FF FF FF FF FF FF FF FF
+   > 00 00 00 00 FF FD FF FF FF FF FF FF FF FF FF FF
+   > 00 00 00 00 FF FF FF FF FF FF FF FF FF FF FF FF
+010.03   cvtrm0 0xFF Filled Area : WARNING!
+  All bytes from offset 0xEC0010 to offset 0xEC4000 should be 0xFF.
+  Byte at offset 0xEC0010 has value : 0x00
+  Subsequent bytes in the range may be wrong as well.
+
+010.04   vtrm0 Magic : DANGER!
+  At offset : 0xEC4000
+  Actual data (reversed from original) :   > 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  Expected data :   > 00 00 00 00 56 54 52 4D 00 00 00 00 00 00
+
+010.05   vtrm0 Reserved Entries : DANGER!
+  At offset : 0xEC4028
+  Actual data (reversed from original) :   > 00 00 00 00 00 00 00 00
+  Expected data :   > 00 00 00 00 00 00 02 09
+
+010.07   cvtrm1 Header : DANGER!
+  At offset : 0xEE0000
+  Actual data (reversed from original) :   > 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  Expected data (one of the list):   > 53 43 45 49 FF FD FF FF FF FF FF FF FF FF FF FF
+   > 53 43 45 49 FF FF FF FF FF FF FF FF FF FF FF FF
+   > 00 00 00 00 FF FD FF FF FF FF FF FF FF FF FF FF
+   > 00 00 00 00 FF FF FF FF FF FF FF FF FF FF FF FF
+010.08   cvtrm1 0xFF Filled Area : WARNING!
+  All bytes from offset 0xEE0010 to offset 0xEE4000 should be 0xFF.
+  Byte at offset 0xEE0010 has value : 0x00
+  Subsequent bytes in the range may be wrong as well.
+
+010.09   vtrm1 Magic : DANGER!
+  At offset : 0xEE4000
+  Actual data (reversed from original) :   > 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  Expected data :   > 00 00 00 00 56 54 52 4D 00 00 00 00 00 00
+
+010.10   vtrm1 Reserved Entries : DANGER!
+  At offset : 0xEE4028
+  Actual data (reversed from original) :   > 00 00 00 00 00 00 00 00
+  Expected data :   > 00 00 00 00 00 00 02 09
+
+
+
+******* Checking Second_Region_Header *******
+011.01   Second Region Header 0x00 Filled Area 0 : OK
+011.02   Second Region Header Magic : OK
+011.03   Second Region Header Count : OK
+011.04   Second Region Header 0x00 Filled Area 1 : OK
+011.05   Second Region Unknown Block 0 : OK
+011.06   Second Region Header 0x00 Filled Area 2 : OK
+011.07   Second Region Unknown Block 1 : OK
+011.08   Second Region Header 0x00 Filled Area 3 : OK
+
+
+******* Checking Unreferenced_Area *******
+012.01   unreferenced area 0xFF Filled : OK
+
+
+******* Checking CELL_EXTNOR_AREA_Region *******
+013.01   CELL_EXTNOR_AREA Header : DANGER!
+  At offset : 0xF20000
+  Actual data (reversed from original) :   > 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  Expected data :   > 43 45 4C 4C 5F 45 58 54 4E 4F 52 5F 41 52 45 41
+
+013.02   CELL_EXTNOR_AREA 0x00 Filled Area 0 : WARNING!
+  All bytes from offset 0xF20040 to offset 0xF20200 should be 0x00.
+  Byte at offset 0xF200C6 has value : 0x79
+  Subsequent bytes in the range may be wrong as well.
+
+013.03   CELL_EXTNOR_AREA 0x00 Filled Area 1 : WARNING!
+  All bytes from offset 0xF20240 to offset 0xF40000 should be 0x00.
+  Byte at offset 0xF21000 has value : 0xFF
+  Subsequent bytes in the range may be wrong as well.
+
+013.04   CELL_EXTNOR_AREA 0x00 Filled Area 2 : OK
+013.05   CELL_EXTNOR_AREA 0x00 Filled Area 3 : OK
+013.06   CELL_EXTNOR_AREA 0xFF Filled Area 0 : WARNING!
+  All bytes from offset 0xF69C00 to offset 0xF80000 should be 0xFF.
+  Byte at offset 0xF69C00 has value : 0x00
+  Subsequent bytes in the range may be wrong as well.
+
+013.07   CELL_EXTNOR_AREA 0x00 Filled Area 5 : OK
+013.08   CELL_EXTNOR_AREA 0x00 Filled Area 6 : OK
+013.09   CELL_EXTNOR_AREA 0xFF Filled Area 1 : WARNING!
+  All bytes from offset 0xFA9C00 to offset 0xFC0000 should be 0xFF.
+  Byte at offset 0xFA9C00 has value : 0x00
+  Subsequent bytes in the range may be wrong as well.
+
+
+
+******* Checking bootldr_region *******
+014.01   bootldr0 : OK
+014.02   bootldr1 : OK
+014.03   bootldr Rev key : OK
+014.04   bootldr Statistics : OK
+014.05   bootldr 0xFF Filled Area : DANGER!
+  All bytes from offset 0xFF01F0 to offset 0x1000000 should be 0xFF.
+  Byte at offset 0xFF01F0 has value : 0x43
+  Subsequent bytes in the range may be wrong as well.
+
+
+
+******* Checking datamatches *******
+bootldr size : OK
+per console nonce : DANGER!
+  Following datas should be the same :
+  metldr at offset 0x854 length 0xC
+   > 9B B9 25 8E 4D 87 41 EB 90 3B 10 8F
+  eid0 at offset 0x2F084 length 0xC
+   > 28 3E 29 F6 C5 09 BA 09 BA BB F4 5F
+  eid3 at offset 0x302B4 length 0xC
+   > 00 00 00 00 00 00 00 00 00 00 00 00
+  eid5 at offset 0x303E4 length 0xC
+   > 00 00 00 00 00 00 00 00 00 00 00 00
+  bootldr at offset 0xFC0014 length 0xC
+   > 9B B9 25 8E 4D 87 41 EB 90 3B 10 8F
+CELL_EXTNOR_AREA Hash1 : OK
+CELL_EXTNOR_AREA Hash2 : OK
+metldr size : OK
+vtrm0 : OK
+vtrm1 : OK
+
+
+******* Checking repetitions *******
+Header Magic0 Repetitions : DANGER!
+  Following data (reversed) expected at offset 0x10 :
+   > 00 00 00 00 0F AC E0 FF 00 00 00 00 DE AD BE EF
+  Repetition(s) found at offset(s) :
+    0x20010
+
+asecure_loader Repetitions : DANGER!
+  Following data (reversed) expected at offset 0x420 :
+   > 61 73 65 63 75 72 65 5F 6C 6F 61 64 65 72 00 00
+  Repetition(s) found at offset(s) :
+    0x20420
+
+eEID Repetitions : DANGER!
+  Following data (reversed) expected at offset 0x450 :
+   > 65 45 49 44 00 00 00 00 00 00 00 00 00 00 00 00
+  Repetition(s) found at offset(s) :
+    0x20450
+
+cISD Repetitions : DANGER!
+  Following data (reversed) expected at offset 0x480 :
+   > 63 49 53 44 00 00 00 00 00 00 00 00 00 00 00 00
+  Repetition(s) found at offset(s) :
+    0x20480
+
+cCSD Repetitions : DANGER!
+  Following data (reversed) expected at offset 0x4B0 :
+   > 63 43 53 44 00 00 00 00 00 00 00 00 00 00 00 00
+  Repetition(s) found at offset(s) :
+    0x204B0
+
+trvk_prg0 Repetitions : DANGER!
+  Following data (reversed) expected at offset 0x4E0 :
+   > 74 72 76 6B 5F 70 72 67 30 00 00 00 00 00 00 00
+  Repetition(s) found at offset(s) :
+    0x204E0
+
+trvk_prg1 Repetitions : DANGER!
+  Following data (reversed) expected at offset 0x510 :
+   > 74 72 76 6B 5F 70 72 67 31 00 00 00 00 00 00 00
+  Repetition(s) found at offset(s) :
+    0x20510
+
+trvk_pkg0 Repetitions : DANGER!
+  Following data (reversed) expected at offset 0x540 :
+   > 74 72 76 6B 5F 70 6B 67 30 00 00 00 00 00 00 00
+  Repetition(s) found at offset(s) :
+    0x20540
+
+trvk_pkg1 Repetitions : DANGER!
+  Following data (reversed) expected at offset 0x570 :
+   > 74 72 76 6B 5F 70 6B 67 31 00 00 00 00 00 00 00
+  Repetition(s) found at offset(s) :
+    0x20570
+
+ros0 Repetitions : DANGER!
+  Following data (reversed) expected at offset 0x5A0 :
+   > 72 6F 73 30 00 00 00 00 00 00 00 00 00 00 00 00
+  Repetition(s) found at offset(s) :
+    0x205A0
+
+ros1 Repetitions : DANGER!
+  Following data (reversed) expected at offset 0x5D0 :
+   > 72 6F 73 31 00 00 00 00 00 00 00 00 00 00 00 00
+  Repetition(s) found at offset(s) :
+    0x205D0
+
+cvtrm Repetitions : DANGER!
+  Following data (reversed) expected at offset 0x600 :
+   > 63 76 74 72 6D 00 00 00 00 00 00 00 00 00 00 00
+  Repetition(s) found at offset(s) :
+    0x20600
+
+
+
+******* Additional information *******
+HDD :                                                             
+MAC address : 00:00:00:00:00:00
+CID : 0x000000000000
+eCID :                                 
+board_id (part of console S/N) :         
+kiban_id (board barcode) :             
+idps1: 001CBD2260B079343D61252932262C
+idps2: 000000000000000000000000000000
+Product Code1: Unknow - check IDPS
+Product Code2: Unknow - check IDPS
+
+
+******* Checks completed *******
+
+MD5 nor_20261215_201005.bin: 1D3D90DEBE642311F467756718CEC1B3
+
+Total number of checks = 155
+Number of dangers = 49
+Number of warnings = 20
+Following check(s) returned a
+DANGER!
+  005.01   eEID Header
+  005.02   EID0 Offset - Length
+  005.03   EID1 Offset - Length
+  005.04   EID2 Offset - Length
+  005.05   EID3 Offset - Length
+  005.06   EID4 Offset - Length
+  005.07   EID5 Offset - Length
+  005.08   EID0 IDPS0
+  005.09   EID0 IDPS1
+  005.10   EID0 Static
+  005.11   EID2 BlockSize/Padding
+  005.12   EID3 Static0
+  005.14   EID3 Static2
+  005.15   EID5 IDPS0
+  005.16   EID5 IDPS1
+  005.17   EID5 Static
+  005.20   eEID Statistics1
+  006.01   cISD Header
+  006.02   cISD0 Offset - Length
+  006.03   cISD1 Offset - Length
+  006.04   cISD2 Offset - Length
+  006.06   cISD1 IDLog Header
+  006.07   cISD1 Semistatic 1
+  006.08   cISD1 Semistatic 2
+  006.10   cISD1 Static
+  006.11   cISD1 Semistatic 3
+  007.01   cCSD Header
+  007.02   cCSD Entry Table
+  010.02   cvtrm0 Header
+  010.04   vtrm0 Magic
+  010.05   vtrm0 Reserved Entries
+  010.07   cvtrm1 Header
+  010.09   vtrm1 Magic
+  010.10   vtrm1 Reserved Entries
+  013.01   CELL_EXTNOR_AREA Header
+  014.05   bootldr 0xFF Filled Area
+  datamatches : per console nonce
+  repcheck : Header Magic0 Repetitions
+  repcheck : asecure_loader Repetitions
+  repcheck : eEID Repetitions
+  repcheck : cISD Repetitions
+  repcheck : cCSD Repetitions
+  repcheck : trvk_prg0 Repetitions
+  repcheck : trvk_prg1 Repetitions
+  repcheck : trvk_pkg0 Repetitions
+  repcheck : trvk_pkg1 Repetitions
+  repcheck : ros0 Repetitions
+  repcheck : ros1 Repetitions
+  repcheck : cvtrm Repetitions
+
+Following check(s) returned a
+WARNING!
+  SKU identification
+  SDK versions
+  004.08   asecure_loader 0x00 Filled Area
+  005.18   eEID Region 0xFF Filled Area
+  006.05   cISD0 0xFF Filled Area
+  006.09   cISD1 0xFF Filled Area 0
+  006.12   cISD1 0xFF Filled Area 1
+  006.15   cISD 0xFF Filled Area
+  007.03   cCSD 0xFF Filled Area
+  009.02   ROS0 Hash
+  009.03   ROS0 unused 0xFF Filled Area
+  009.05   ROS1 Hash
+  009.06   ROS1 unused 0xFF Filled Area
+  010.01   Pre cvtrm 0xFF Filled Area
+  010.03   cvtrm0 0xFF Filled Area
+  010.08   cvtrm1 0xFF Filled Area
+  013.02   CELL_EXTNOR_AREA 0x00 Filled Area 0
+  013.03   CELL_EXTNOR_AREA 0x00 Filled Area 1
+  013.06   CELL_EXTNOR_AREA 0xFF Filled Area 0
+  013.09   CELL_EXTNOR_AREA 0xFF Filled Area 1
+
+All checks done in 11.04 seconds.
+
+
+ ---------------------------------------------------------------------------- 
+| IMPORTANT NOTICE !                                                         |
+| Checks of late CECH-25xxx, CECH-3xxxx and CECH-4xxxx consoles dumps still  |
+| under development and may return false results. If you feel it's the case, |
+| please post your *.checklog.txt in a new issue on my github repository:    |
+|   https://github.com/littlebalup/PyPS3tools/issues                         |
+| Thanks! It will help me a lot to improve that tool ;)                      |
+ ---------------------------------------------------------------------------- 
