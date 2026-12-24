@@ -442,7 +442,7 @@ void protocol_handle_line(char *line) {
     } else if (strcasecmp(command, "BOOTSEL") == 0) {
         handle_bootsel();
     } else if (strcasecmp(command, "HELP") == 0) {
-        printf("OK HELP PING STATUS MODE SETPIN READPIN SETADDR PULSE STOPPULSE READ ID PROBE DUMP SAFE BOOTSEL HELP\n");
+        printf("OK HELP PING STATUS MODE SETPIN READPIN SETADDR PULSE STOPPULSE READ ID IDSCAN PROBE DUMP SAFE BOOTSEL HELP\n");
     } else {
         printf("ERR comando desconocido: %s\n", command);
     }

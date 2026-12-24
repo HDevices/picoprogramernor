@@ -99,9 +99,18 @@ uint32_t nor_current_address(void) {
     return current_address;
 }
 
+/*
+ * En modo byte, A-1 no es el bit 0 de la direccion logica. El mapa fisico
+ * tiene A-1 en A-1 y los bytes comienzan en A0, por lo que la direccion
+ * logica debe desplazarse un bit antes de cargar los 74HC595.
+ */
+static inline void nor_set_byte_address(uint32_t address) {
+    nor_set_address((address << 1) & NOR_ADDRESS_MASK);
+}
+
 uint8_t __not_in_flash_func(nor_read_byte)(uint32_t address) {
     gpio_set_dir_in_masked(0xFFu);
-    nor_set_address(address);
+    nor_set_byte_address(address);
 
     /* Da tiempo a que se estabilicen Q0-Q7 de los tres 74HC595. */
     busy_wait_us(NOR_ADDRESS_SETTLE_US);
@@ -125,7 +134,7 @@ static void __not_in_flash_func(nor_write_command)(uint32_t address, uint8_t val
     gpio_set_dir_out_masked(0xFFu);
     gpio_put_masked(0xFFu, value);
 
-    nor_set_address(address);
+    nor_set_byte_address(address);
     busy_wait_us(NOR_ADDRESS_SETTLE_US);
 
     gpio_put(PIN_CE, 0);
@@ -152,10 +161,10 @@ bool __not_in_flash_func(nor_read_id)(uint8_t *manufacturer, uint8_t *device) {
         uint32_t command;
         uint32_t device_address;
     } candidates[] = {
-        {0x0AAAu, 0x0555u, 0x0AAAu, 0x0002u},
-        {0x0AAAu, 0x0555u, 0x0AAAu, 0x0001u},
         {0x0555u, 0x02AAu, 0x0555u, 0x0001u},
         {0x0555u, 0x02AAu, 0x0555u, 0x0002u},
+        {0x0AAAu, 0x0555u, 0x0AAAu, 0x0001u},
+        {0x0AAAu, 0x0555u, 0x0AAAu, 0x0002u},
     };
 
     uint8_t fallback_manufacturer = 0;
