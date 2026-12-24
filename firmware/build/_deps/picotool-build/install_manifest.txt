@@ -1,7 +1,0 @@
-/home/devicey/Proyectos/picoprogramernor/firmware/build/_deps/picotool/picotool
-/home/devicey/Proyectos/picoprogramernor/firmware/build/_deps/picotool/picotoolTargets.cmake
-/home/devicey/Proyectos/picoprogramernor/firmware/build/_deps/picotool/picotoolTargets-release.cmake
-/home/devicey/Proyectos/picoprogramernor/firmware/build/_deps/picotool/picotoolConfig.cmake
-/home/devicey/Proyectos/picoprogramernor/firmware/build/_deps/picotool/picotoolConfigVersion.cmake
-/home/devicey/Proyectos/picoprogramernor/firmware/build/_deps/picotool/enc_bootloader.elf
-/home/devicey/Proyectos/picoprogramernor/firmware/build/_deps/picotool/enc_bootloader_mbedtls.elf
