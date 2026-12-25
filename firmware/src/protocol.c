@@ -300,13 +300,17 @@ static void handle_id_scan(void) {
         return;
     }
 
-    nor_id_candidate_t candidates[4];
+    nor_id_candidate_t candidates[8];
     nor_scan_id_candidates(candidates);
     printf("OK IDSCAN "
            "c0=%02X/%02X/%02X "
            "c1=%02X/%02X/%02X "
            "c2=%02X/%02X/%02X "
-           "c3=%02X/%02X/%02X\n",
+           "c3=%02X/%02X/%02X "
+           "c4=%02X/%02X/%02X "
+           "c5=%02X/%02X/%02X "
+           "c6=%02X/%02X/%02X "
+           "c7=%02X/%02X/%02X\n",
            candidates[0].manufacturer,
            candidates[0].device_1,
            candidates[0].device_2,
@@ -318,7 +322,19 @@ static void handle_id_scan(void) {
            candidates[2].device_2,
            candidates[3].manufacturer,
            candidates[3].device_1,
-           candidates[3].device_2);
+           candidates[3].device_2,
+           candidates[4].manufacturer,
+           candidates[4].device_1,
+           candidates[4].device_2,
+           candidates[5].manufacturer,
+           candidates[5].device_1,
+           candidates[5].device_2,
+           candidates[6].manufacturer,
+           candidates[6].device_1,
+           candidates[6].device_2,
+           candidates[7].manufacturer,
+           candidates[7].device_1,
+           candidates[7].device_2);
 }
 
 static void handle_probe(void) {

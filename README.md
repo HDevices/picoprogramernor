@@ -1,5 +1,43 @@
 # Lector NOR MX29GL128F con Raspberry Pi Pico
 
+## Estado actual y historia del proyecto
+
+Este proyecto nació como un intento real de recuperar y leer la memoria NOR de
+una PlayStation 3 modificada por el usuario. La consola tenía originalmente un
+problema en BT/Wi-Fi y ya no permitía actualizarse normalmente, por lo que el
+objetivo era usar QCFW para sortear ese bloqueo sin depender de HEN.
+
+Durante las primeras pruebas de montaje fue posible obtener una lectura parcial
+del ID antes de que una mala conexión, soldadura o corta introdujera problemas
+en el montaje. Una vez aparecieron cortocircuitos o conexiones inválidas, el
+comportamiento posterior ya no permitió considerar la lectura como fiable.
+También se observaron valores variables y respuestas inconsistentes, por lo que
+no se puede afirmar sin una inspección eléctrica independiente que el circuito
+dañara permanentemente la NOR MX29GL128F.
+
+La memoria fue soldada nuevamente a la PS3 para comprobar su comportamiento.
+El dump completo obtenido posteriormente fue reproducible, pero no superó
+validaciones con PyPS3tools ni mostró las cabeceras PS3 esperadas en los
+formatos normales o invertidos probados. Por tanto, el dump incluido o generado
+durante las pruebas no debe considerarse una imagen válida para restaurar la
+consola sin más análisis.
+
+Este repositorio conserva el prototipo como un ejercicio de recuperación,
+diagnóstico y aprendizaje. Los comandos de borrado y programación no están
+implementados ni deben asumirse seguros por el estado actual del código.
+
+### Autoría y colaboración
+
+Casi todo el prototipo, el firmware C, la interfaz Tkinter, la documentación y
+parte del diagnóstico fueron preparados o revisados con asistencia de
+inteligencia artificial. El repositorio se publica para que un programador con
+experiencia en NOR flash, electrónica o PS3 pueda revisar, corregir, simplificar
+y aportar al proyecto.
+
+Pull requests y revisiones externas son bienvenidas. Cualquier modificación
+de cableado, secuencias de memoria o tratamiento de voltajes debe validarse
+contra la hoja de datos exacta y con una prueba física controlada.
+
 Guía inicial basada en [pinout nor pico.txt](./pinout%20nor%20pico.txt). El pinout es una propuesta de cableado, todavía no una conexión validada contra la hoja de datos ni una prueba sobre hardware.
 
 ## Objetivo y alcance

@@ -9,7 +9,9 @@ venv/
 /firmware/build/
 
 # Dump outputs
+/dumps/*.bin
 /dumps/*.part
+/dumps/*.checklog.txt
 
 # Editor and OS files
 .vscode/

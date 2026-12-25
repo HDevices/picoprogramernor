@@ -70,7 +70,7 @@ uint32_t nor_current_address(void);
 
 uint8_t nor_read_byte(uint32_t address);
 bool nor_read_id(uint8_t *manufacturer, uint8_t *device);
-void nor_scan_id_candidates(nor_id_candidate_t candidates[4]);
+void nor_scan_id_candidates(nor_id_candidate_t candidates[8]);
 void nor_bus_probe(nor_probe_result_t *result);
 
 bool nor_pin_is_known(int gpio);
