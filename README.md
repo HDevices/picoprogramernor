@@ -7,20 +7,19 @@ una PlayStation 3 modificada por el usuario. La consola tenía originalmente un
 problema en BT/Wi-Fi y ya no permitía actualizarse normalmente, por lo que el
 objetivo era usar QCFW para sortear ese bloqueo sin depender de HEN.
 
-Durante las primeras pruebas de montaje fue posible obtener una lectura parcial
-del ID antes de que una mala conexión, soldadura o corta introdujera problemas
-en el montaje. Una vez aparecieron cortocircuitos o conexiones inválidas, el
-comportamiento posterior ya no permitió considerar la lectura como fiable.
-También se observaron valores variables y respuestas inconsistentes, por lo que
-no se puede afirmar sin una inspección eléctrica independiente que el circuito
-dañara permanentemente la NOR MX29GL128F.
+Durante las primeras pruebas se obtuvo una lectura parcial del ID y los datos
+obtenidos fueron reproducibles en el montaje utilizado. Varias lecturas
+posteriores no llegaron a clasificarse como una imagen PS3 válida mediante
+PyPS3tools, pero esa limitación todavía está pendiente de confirmar con nuevas
+pruebas físicas y de software.
 
-La memoria fue soldada nuevamente a la PS3 para comprobar su comportamiento.
-El dump completo obtenido posteriormente fue reproducible, pero no superó
-validaciones con PyPS3tools ni mostró las cabeceras PS3 esperadas en los
-formatos normales o invertidos probados. Por tanto, el dump incluido o generado
-durante las pruebas no debe considerarse una imagen válida para restaurar la
-consola sin más análisis.
+Al soldar correctamente la memoria nuevamente a la PS3, la consola volvió a
+encender. Esto demuestra que la NOR no quedó destruida permanentemente y que
+todavía contiene información suficiente para permitir el arranque inicial.
+La consola mostró el mensaje de almacenamiento no configurado, y el próximo
+paso será conectar un disco y comprobar hasta qué punto continúa el arranque.
+Hasta conocer el resultado completo, no se debe considerar ningún dump una
+imagen de restauración confirmada.
 
 Este repositorio conserva el prototipo como un ejercicio de recuperación,
 diagnóstico y aprendizaje. Los comandos de borrado y programación no están
